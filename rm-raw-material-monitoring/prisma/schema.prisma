@@ -1,0 +1,59 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Material {
+  id            String   @id
+  barcode       String   @unique
+  name          String
+  category      String
+  stock         Int
+  unit          String
+  minLimit      Int
+  criticalLimit Int
+  status        String
+  price         Float    @default(0.0)
+  image         String?
+  transactions  Transaction[]
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Alert {
+  id          Int      @id @default(autoincrement())
+  type        String   // 'critical' | 'warning' | 'info' | 'success'
+  title       String
+  message     String
+  time        String   // Or DateTime if we want real timestamps
+  emailSent   Boolean  @default(false)
+  recipients  String?
+  createdAt     DateTime @default(now())
+}
+
+model Transaction {
+  id           String   @id
+  materialId   String
+  materialName String
+  type         String   // 'inward' | 'outward'
+  quantity     Int
+  user         String
+  timestamp    String
+  material     Material @relation(fields: [materialId], references: [id])
+  createdAt     DateTime @default(now())
+}
+
+model Product {
+  productId String   @id
+  name      String
+  qty       Int
+  price     Float
+  createdAt DateTime @default(now())
+}

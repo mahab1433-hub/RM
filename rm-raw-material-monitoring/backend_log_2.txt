@@ -1,0 +1,114 @@
+
+> rm-raw-material-monitoring@0.0.0 dev:backend
+> nodemon --ignore prisma --ignore dist --ignore node_modules server/index.ts
+
+[33m[nodemon] 3.1.11[39m
+[33m[nodemon] to restart at any time, enter `rs`[39m
+[33m[nodemon] watching path(s): *.*[39m
+[33m[nodemon] watching extensions: ts,json[39m
+[32m[nodemon] starting `ts-node server/index.ts`[39m
+[dotenv@17.2.4] injecting env (1) from .env -- tip: 🔄 add secrets lifecycle management: https://dotenvx.com/ops
+C:\Users\mahab\Downloads\atendence-main\atendence-main\rm-raw-material-monitoring\server\node_modules\.prisma\client\default.js:43
+    throw new Error('@prisma/client did not initialize yet. Please run "prisma generate" and try to import it again.');
+          ^
+Error: @prisma/client did not initialize yet. Please run "prisma generate" and try to import it again.
+    at new PrismaClient (C:\Users\mahab\Downloads\atendence-main\atendence-main\rm-raw-material-monitoring\server\node_modules\.prisma\client\default.js:43:11)
+    at Object.<anonymous> (C:\Users\mahab\Downloads\atendence-main\atendence-main\rm-raw-material-monitoring\server\index.ts:8:16)
+    at Module._compile (node:internal/modules/cjs/loader:1760:14)
+    at Module.m._compile (C:\Users\mahab\Downloads\atendence-main\atendence-main\rm-raw-material-monitoring\node_modules\ts-node\src\index.ts:1618:23)
+    at node:internal/modules/cjs/loader:1893:10
+    at Object.require.extensions.<computed> [as .ts] (C:\Users\mahab\Downloads\atendence-main\atendence-main\rm-raw-material-monitoring\node_modules\ts-node\src\index.ts:1621:12)
+    at Module.load (node:internal/modules/cjs/loader:1480:32)
+    at Module._load (node:internal/modules/cjs/loader:1299:12)
+    at TracingChannel.traceSync (node:diagnostics_channel:328:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:244:24)
+[31m[nodemon] app crashed - waiting for file changes before starting...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `ts-node server/index.ts`[39m
+C:\Users\mahab\Downloads\atendence-main\atendence-main\rm-raw-material-monitoring\node_modules\ts-node\src\index.ts:859
+    return new TSError(diagnosticText, diagnosticCodes, diagnostics);
+           ^
+TSError: ⨯ Unable to compile TypeScript:
+server/index.ts(1,21): error TS7016: Could not find a declaration file for module 'express'. 'C:/Users/mahab/Downloads/atendence-main/atendence-main/rm-raw-material-monitoring/node_modules/express/index.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/express` if it exists or add a new declaration (.d.ts) file containing `declare module 'express';`
+server/index.ts(2,18): error TS7016: Could not find a declaration file for module 'cors'. 'C:/Users/mahab/Downloads/atendence-main/atendence-main/rm-raw-material-monitoring/node_modules/cors/lib/index.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/cors` if it exists or add a new declaration (.d.ts) file containing `declare module 'cors';`
+server/index.ts(24,34): error TS7006: Parameter 'req' implicitly has an 'any' type.
+server/index.ts(24,39): error TS7006: Parameter 'res' implicitly has an 'any' type.
+server/index.ts(34,38): error TS7006: Parameter 'req' implicitly has an 'any' type.
+server/index.ts(34,43): error TS7006: Parameter 'res' implicitly has an 'any' type.
+server/index.ts(53,45): error TS7006: Parameter 'req' implicitly has an 'any' type.
+server/index.ts(53,50): error TS7006: Parameter 'res' implicitly has an 'any' type.
+server/index.ts(108,45): error TS7006: Parameter 'req' implicitly has an 'any' type.
+server/index.ts(108,50): error TS7006: Parameter 'res' implicitly has an 'any' type.
+server/index.ts(133,31): error TS7006: Parameter 'req' implicitly has an 'any' type.
+server/index.ts(133,36): error TS7006: Parameter 'res' implicitly has an 'any' type.
+server/index.ts(144,48): error TS7006: Parameter 'req' implicitly has an 'any' type.
+server/index.ts(144,53): error TS7006: Parameter 'res' implicitly has an 'any' type.
+server/index.ts(156,37): error TS7006: Parameter 'req' implicitly has an 'any' type.
+server/index.ts(156,42): error TS7006: Parameter 'res' implicitly has an 'any' type.
+
+    at createTSError (C:\Users\mahab\Downloads\atendence-main\atendence-main\rm-raw-material-monitoring\node_modules\ts-node\src\index.ts:859:12)
+    at reportTSError (C:\Users\mahab\Downloads\atendence-main\atendence-main\rm-raw-material-monitoring\node_modules\ts-node\src\index.ts:863:19)
+    at getOutput (C:\Users\mahab\Downloads\atendence-main\atendence-main\rm-raw-material-monitoring\node_modules\ts-node\src\index.ts:1077:36)
+    at Object.compile (C:\Users\mahab\Downloads\atendence-main\atendence-main\rm-raw-material-monitoring\node_modules\ts-node\src\index.ts:1433:41)
+    at Module.m._compile (C:\Users\mahab\Downloads\atendence-main\atendence-main\rm-raw-material-monitoring\node_modules\ts-node\src\index.ts:1617:30)
+    at node:internal/modules/cjs/loader:1893:10
+    at Object.require.extensions.<computed> [as .ts] (C:\Users\mahab\Downloads\atendence-main\atendence-main\rm-raw-material-monitoring\node_modules\ts-node\src\index.ts:1621:12)
+    at Module.load (node:internal/modules/cjs/loader:1480:32)
+    at Module._load (node:internal/modules/cjs/loader:1299:12)
+    at TracingChannel.traceSync (node:diagnostics_channel:328:14) {
+  diagnosticCodes: [
+    7016, 7016, 7006, 7006,
+    7006, 7006, 7006, 7006,
+    7006, 7006, 7006, 7006,
+    7006, 7006, 7006, 7006
+  ]
+}
+[31m[nodemon] app crashed - waiting for file changes before starting...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `ts-node server/index.ts`[39m
+C:\Users\mahab\Downloads\atendence-main\atendence-main\rm-raw-material-monitoring\node_modules\ts-node\src\index.ts:859
+    return new TSError(diagnosticText, diagnosticCodes, diagnostics);
+           ^
+TSError: ⨯ Unable to compile TypeScript:
+server/index.ts(1,21): error TS7016: Could not find a declaration file for module 'express'. 'C:/Users/mahab/Downloads/atendence-main/atendence-main/rm-raw-material-monitoring/node_modules/express/index.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/express` if it exists or add a new declaration (.d.ts) file containing `declare module 'express';`
+server/index.ts(2,18): error TS7016: Could not find a declaration file for module 'cors'. 'C:/Users/mahab/Downloads/atendence-main/atendence-main/rm-raw-material-monitoring/node_modules/cors/lib/index.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/cors` if it exists or add a new declaration (.d.ts) file containing `declare module 'cors';`
+server/index.ts(24,34): error TS7006: Parameter 'req' implicitly has an 'any' type.
+server/index.ts(24,39): error TS7006: Parameter 'res' implicitly has an 'any' type.
+server/index.ts(34,38): error TS7006: Parameter 'req' implicitly has an 'any' type.
+server/index.ts(34,43): error TS7006: Parameter 'res' implicitly has an 'any' type.
+server/index.ts(53,45): error TS7006: Parameter 'req' implicitly has an 'any' type.
+server/index.ts(53,50): error TS7006: Parameter 'res' implicitly has an 'any' type.
+server/index.ts(108,45): error TS7006: Parameter 'req' implicitly has an 'any' type.
+server/index.ts(108,50): error TS7006: Parameter 'res' implicitly has an 'any' type.
+server/index.ts(133,31): error TS7006: Parameter 'req' implicitly has an 'any' type.
+server/index.ts(133,36): error TS7006: Parameter 'res' implicitly has an 'any' type.
+server/index.ts(144,48): error TS7006: Parameter 'req' implicitly has an 'any' type.
+server/index.ts(144,53): error TS7006: Parameter 'res' implicitly has an 'any' type.
+server/index.ts(156,37): error TS7006: Parameter 'req' implicitly has an 'any' type.
+server/index.ts(156,42): error TS7006: Parameter 'res' implicitly has an 'any' type.
+
+    at createTSError (C:\Users\mahab\Downloads\atendence-main\atendence-main\rm-raw-material-monitoring\node_modules\ts-node\src\index.ts:859:12)
+    at reportTSError (C:\Users\mahab\Downloads\atendence-main\atendence-main\rm-raw-material-monitoring\node_modules\ts-node\src\index.ts:863:19)
+    at getOutput (C:\Users\mahab\Downloads\atendence-main\atendence-main\rm-raw-material-monitoring\node_modules\ts-node\src\index.ts:1077:36)
+    at Object.compile (C:\Users\mahab\Downloads\atendence-main\atendence-main\rm-raw-material-monitoring\node_modules\ts-node\src\index.ts:1433:41)
+    at Module.m._compile (C:\Users\mahab\Downloads\atendence-main\atendence-main\rm-raw-material-monitoring\node_modules\ts-node\src\index.ts:1617:30)
+    at node:internal/modules/cjs/loader:1893:10
+    at Object.require.extensions.<computed> [as .ts] (C:\Users\mahab\Downloads\atendence-main\atendence-main\rm-raw-material-monitoring\node_modules\ts-node\src\index.ts:1621:12)
+    at Module.load (node:internal/modules/cjs/loader:1480:32)
+    at Module._load (node:internal/modules/cjs/loader:1299:12)
+    at TracingChannel.traceSync (node:diagnostics_channel:328:14) {
+  diagnosticCodes: [
+    7016, 7016, 7006, 7006,
+    7006, 7006, 7006, 7006,
+    7006, 7006, 7006, 7006,
+    7006, 7006, 7006, 7006
+  ]
+}
+[31m[nodemon] app crashed - waiting for file changes before starting...[39m
+[32m[nodemon] restarting child process[39m
+[32m[nodemon] starting `ts-node server/index.ts`[39m
+^C^C

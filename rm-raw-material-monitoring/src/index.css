@@ -1,0 +1,203 @@
+@import "tailwindcss";
+
+@theme {
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+
+    --color-store-500: #3b82f6;
+    --color-store-600: #2563eb;
+
+    --color-engineer-500: #14b8a6;
+    --color-engineer-600: #0d9488;
+
+    --color-manager-500: #a855f7;
+    --color-manager-600: #9333ea;
+}
+
+@layer base {
+    :root {
+        /* Base Neutral Colors */
+        --background: #f8fafc;
+        --foreground: #0f172a;
+        --border: #e2e8f0;
+
+        /* Default Theme (Store - Blue) */
+        --primary: #2563eb;
+        --primary-foreground: #ffffff;
+
+        --card: 255 255 255;
+        --card-opacity: 0.7;
+    }
+
+    :root[data-theme-mode="dark"] {
+        --background: #0f172a;
+        --foreground: #f8fafc;
+        --border: #1e293b;
+
+        --card: 30 41 59;
+        --card-opacity: 0.8;
+
+        --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    }
+
+    :root[data-theme-mode="high-contrast"] {
+        --background: #000000;
+        --foreground: #ffffff;
+        --border: #ffffff;
+
+        --primary: #ffff00;
+        --primary-foreground: #000000;
+
+        --card: 0 0 0;
+        --card-opacity: 1;
+
+        --bg-gradient: none;
+        background-color: #000000 !important;
+    }
+
+    /* Role Themes with Vibrant Gradients */
+    :root[data-theme="store"] {
+        --primary: #3b82f6;
+        /* Blue 500 */
+        --bg-gradient: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+        --accent-soft: rgba(59, 130, 246, 0.1);
+    }
+
+    :root[data-theme="engineer"] {
+        --primary: #14b8a6;
+        /* Teal 500 */
+        --bg-gradient: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 100%);
+        --accent-soft: rgba(20, 184, 166, 0.1);
+    }
+
+    :root[data-theme="manager"] {
+        --primary: #a855f7;
+        /* Purple 500 */
+        --bg-gradient: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
+        --accent-soft: rgba(168, 85, 247, 0.1);
+    }
+
+    body {
+        background: var(--bg-gradient);
+        min-height: 100vh;
+        color: var(--foreground);
+        @apply antialiased;
+    }
+}
+
+@layer components {
+
+    /* Glassmorphism Card Utility - REFINED */
+    .glass-panel {
+        background: rgba(var(--card), var(--card-opacity));
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid var(--border);
+        box-shadow:
+            0 4px 6px -1px rgba(0, 0, 0, 0.05),
+            0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    }
+
+    [data-theme-mode="high-contrast"] .glass-panel {
+        background: #000;
+        border: 2px solid #fff;
+        box-shadow: none;
+    }
+
+    /* Keyboard Key-Style Compact Card */
+    .key-card {
+        @apply flex flex-col items-center justify-center p-3 rounded-2xl transition-all duration-300;
+        background: rgba(255, 255, 255, 0.6);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        box-shadow:
+            0 8px 15px -3px rgba(0, 0, 0, 0.05),
+            0 4px 6px -2px rgba(0, 0, 0, 0.02),
+            inset 0 -4px 0 rgba(0, 0, 0, 0.05);
+        /* Key depth effect */
+    }
+
+    .key-card:hover {
+        @apply -translate-y-1;
+        background: rgba(255, 255, 255, 0.8);
+        box-shadow:
+            0 12px 20px -5px rgba(0, 0, 0, 0.1),
+            0 8px 10px -6px rgba(0, 0, 0, 0.05),
+            inset 0 -2px 0 rgba(0, 0, 0, 0.05);
+        border-color: var(--primary);
+    }
+
+    .key-card:active {
+        @apply translate-y-0.5;
+        box-shadow:
+            0 2px 4px rgba(0, 0, 0, 0.05),
+            inset 0 1px 0 rgba(0, 0, 0, 0.05);
+        /* Key pressed effect */
+    }
+
+    .glass-panel-dark {
+        background: rgba(15, 23, 42, 0.6);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    [data-theme-mode="dark"] .key-card {
+        background: rgba(30, 41, 59, 0.6);
+        border-color: rgba(255, 255, 255, 0.1);
+        color: #f8fafc;
+    }
+
+    [data-theme-mode="high-contrast"] body {
+        background: #000 !important;
+    }
+}
+
+/* ============================================
+   UX ENHANCEMENTS - Animations & Transitions
+   ============================================ */
+
+/* Fade in animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Shimmer animation for skeletons */
+@keyframes shimmer {
+    0% {
+        transform: translateX(-100%);
+    }
+
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+.animate-shimmer {
+    animation: shimmer 2s infinite;
+}
+
+/* Improved focus states */
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--accent-soft);
+    border-color: var(--primary);
+}
+
+/* Button press effect */
+button:active:not(:disabled) {
+    transform: scale(0.98);
+}
